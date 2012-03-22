@@ -1,0 +1,42 @@
+# Подготовка к работе с SDK 830
+
+## Пререквизиты
+
+Для работы с sdk830 вам понадобятся следующие пакеты:
+`git wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex texinfo ncurses-devel`
+
+**Внимание!** make должен быть версии **3.81** !
+
+## 1. Подготовка файловой системы. STLinux toolchain.
+
+[[Toolchain]]
+
+## 2. STLinux sources
+
+[[STLinux]]
+
+## 3. Репозитории исходных кодов Elecard
+
+Подразумевается, что sdk будет установлен в /opt/elecard/DSP
+```sh
+mkdir -p /opt/elecard/DSP
+cd /opt/elecard/DSP/
+```
+Клонируем базовый репозиторий
+```sh
+git clone https://github.com/ElecardSTB/sdk830 sdk830
+```
+Необходимо создать папку под tarballs, либо создать ссылку на уже имеющуюся папку.
+В tarballs будут скачиваться исходники пакетов, необходимых для сборки.
+```sh
+mkdir /opt/elecard/DSP/tarballs
+cd /opt/elecard/DSP/sdk830
+ln -s ../tarballs ./
+```
+Клонируем репозиторий с приложениями
+```sh
+git clone https://github.com/ElecardSTB/elecard-apps /opt/elecard/DSP/sdk830/src/apps
+```
+## 4. Начало работы
+
+[[Working]]
