@@ -8,7 +8,7 @@
 
 ## 1. Устанавливаем stmyum
 ```
-sudo rpm -i stlinux24-host-deltarpm-3.4-5.i386.rpm stlinux24-host-yum-3.2.24-27.i386.rpm stlinux24-host-filesystem-1.0-7.noarch.rpm
+sudo rpm -i stlinux24-host-deltarpm-3.4-5.i386.rpm stlinux24-host-yum-3.2.24-29.i386.rpm stlinux24-host-filesystem-1.0-7.noarch.rpm
 ```
 Опционально можно обновить только что установленный stmyum до последней версии:
 ```
