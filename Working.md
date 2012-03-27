@@ -7,14 +7,14 @@ cd /opt/elecard/DSP/sdk830
 ```
 ## 2. Сборка
 ```
-prjmake
+prjmake firmware
 ```
 либо
 ```
 cd /opt/elecard/DSP/sdk830
-make
+make firmware
 ```
 Также можно воспользоваться сборкой с ведением лога. Лог будет записан в /opt/elecard/DSP/sdk830/logs
 ```
-prjlmake
+prjlmake firmware
 ```
