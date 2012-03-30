@@ -54,8 +54,8 @@ prjmake rootfs untar_rootfs
 4. Добавить путь экспортируемой файловой системы в `/etc/exports`
 ```
 /opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs *(rw,no_root_squash,no_all_squash,sync,nohide,subtree_check,crossmnt)
-После чего перезапустить nfs-сервер.
 ```
+После чего перезапустить nfs-сервер.
 5. В меню u-boot сет-топ-бокса задать переменные загрузки по сети:
 ```
 setenv server_ip 192.168.200.3
