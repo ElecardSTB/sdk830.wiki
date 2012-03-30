@@ -51,6 +51,24 @@ CONFIG_UNTAR_ROOTFS_FOR_NFS=y
 prjmake rootfs untar_rootfs
 ```
 При последующих сборках прошивки rootfs_nfs будет обновляться автоматически.
+4. Добавить путь экспортируемой файловой системы в `/etc/exports`
+```
+/opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs *(rw,no_root_squash,no_all_squash,sync,nohide,subtree_check,crossmnt)
+```
+5. В меню u-boot сет-топ-бокса задать переменные загрузки по сети:
+```
+setenv server_ip 192.168.200.3
+setenv nfs_envs 'setenv nfs_path /opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs; setenv eth_num 0'
+setenv bootmode_nfs 'run setargs; run nfs_envs; run addnfs; run adddhcp; run addmac; run bootk2'
+```
+Опционально: установить загрузку по сети по-умолчанию:
+```
+setenv bootchoice _nfs
+```
+С этого момента загрузка по сети осуществляется командой u-boot
+```
+run bootmode_nfs
+```
 
 ### Переменные окружения сборки
 
