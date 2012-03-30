@@ -35,11 +35,18 @@ prjlmake firmware
 
 ### Расположение основных исходных текстов sdk
 
-    /opt/elecard/DSP/sdk830/
-    
-    /opt/elecard/DSP/sdk830/bin                     - скрипты системы сборки
-    /opt/elecard/DSP/sdk830/src/initramfs/overlays  - патч-наложение на initramfs
-    /opt/elecard/DSP/sdk830/src/rootfs/overlays     - патч-наложение на rootfs
+    /opt/elecard/DSP/sdk830
+     ├ bin                     - скрипты системы сборки
+     ├ etc                     - правила системы сборки
+     ├ setups                  - переменные окружения сборки
+     └ src
+       ├ apps                  - приложения с исходным кодом (elecard-apps)
+       ├ buildroot             - патчи и настройки buildroot
+       ├ initamfs              - файлы наложения initramfs (init-скрипты, настройки, и т.д.)
+       ├ linux                 - патчи и настройки stlinux
+       ├ modules               - модули stlinux с открытым исходным кодом
+       ├ rootfs                - файлы наложения rootfs
+       └ update                - host-скрипты сборки прошивки и target-скрипты
 
 ### Расположение генерируемых sdk файлов
 
