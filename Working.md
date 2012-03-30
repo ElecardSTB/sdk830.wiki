@@ -36,17 +36,17 @@ prjlmake firmware
 ### Расположение основных исходных текстов sdk
 
     /opt/elecard/DSP/sdk830
-     ├ bin                     - скрипты системы сборки
-     ├ etc                     - правила системы сборки
-     ├ setups                  - переменные окружения сборки
+     ├ bin                   - скрипты системы сборки
+     ├ etc                   - правила системы сборки
+     ├ setups                - переменные окружения сборки
      └ src
-       ├ apps                  - приложения с исходным кодом (elecard-apps)
-       ├ buildroot             - патчи и настройки buildroot
-       ├ initamfs              - файлы наложения initramfs (init-скрипты, настройки, и т.д.)
-       ├ linux                 - патчи и настройки stlinux
-       ├ modules               - модули stlinux с открытым исходным кодом
-       ├ rootfs                - файлы наложения rootfs
-       └ update                - host-скрипты сборки прошивки и target-скрипты
+       ├ apps                - приложения с исходным кодом (elecard-apps)
+       ├ buildroot           - патчи и настройки buildroot
+       ├ initamfs            - файлы наложения initramfs (init-скрипты, настройки, и т.д.)
+       ├ linux               - патчи и настройки stlinux
+       ├ modules             - модули stlinux с открытым исходным кодом
+       ├ rootfs              - файлы наложения rootfs
+       └ update              - host-скрипты сборки прошивки и target-скрипты
 
 ### Расположение генерируемых sdk файлов
 
@@ -54,9 +54,7 @@ prjlmake firmware
      ├ comps
      │ ├ initramfs.cpio      - cpio образ initramfs-а (линкуется в ядро)
      │ ├ rootfs1             - jffs2 образ rootfs-а
-     │ ├ kernel1             - kernel с встроенным initramfs
-     │ ├ rootfs              - промежуточный rootfs (не предназначен для работы по nfs!)
-     │ └ rootfs_nfs                    - rootfs for share via nfs
+     │ └ kernel1             - kernel с встроенным initramfs
      ├ firmware              - собранные прошивки
      ├ initramfs             - файловая система initramfs
      ├ packages
