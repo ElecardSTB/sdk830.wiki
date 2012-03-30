@@ -5,8 +5,6 @@
 Для работы с sdk830 вам понадобятся следующие пакеты:
 `git wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex texinfo ncurses-devel`
 
-**Внимание!** make должен быть версии **3.81** !
-
 ## 1. Подготовка файловой системы. STLinux toolchain.
 
 [[Toolchain]]
