@@ -18,15 +18,10 @@ sudo /opt/STM/STLinux-2.4/host/bin/stmyum update
 ```
 exclude=stlinux24-STAPI-kernel-sh4
 ```
-Также в `exlude` следует добавить набор кросс-компиляторов gcc версии 4.6.
-```
-stlinux24-cross-sh4-cpp-4.6.* stlinux24-cross-sh4-gcc-4.6.* stlinux24-cross-sh4-g++-4.6.* stlinux24-sh4-libgcc-4.6.* stlinux24-sh4-libstdc++-4.6.* stlinux24-sh4-libstdc++-dev-4.6.*
-```
-Их использование при сборке ядра приводит к неработоспособности USB-хаба на STB830.
 
 ## 2. Устанавливаем тулчейн
 ```
-sudo /opt/STM/STLinux-2.4/host/bin/stmyum install stlinux24-sh4-glibc-dev stlinux24-cross-sh4-gcc-4.5.\* stlinux24-cross-sh4-g++-4.5.\* stlinux24-sh4-libgcc-4.5.\* stlinux24-sh4-libstdc++-dev-4.5.\* stlinux24-host-u-boot-tools
+sudo /opt/STM/STLinux-2.4/host/bin/stmyum install stlinux24-sh4-glibc-dev stlinux24-cross-sh4-gcc stlinux24-cross-sh4-g++ stlinux24-sh4-libgcc stlinux24-sh4-libstdc++-dev stlinux24-host-u-boot-tools
 ```
 (опционально) Устанавливаем пакеты для отладки:
 ```
