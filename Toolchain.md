@@ -22,7 +22,7 @@ exclude=stlinux24-STAPI-kernel-sh4
 ```
 stlinux24-cross-sh4-cpp-4.6.* stlinux24-cross-sh4-gcc-4.6.* stlinux24-cross-sh4-g++-4.6.* stlinux24-sh4-libgcc-4.6.* stlinux24-sh4-libstdc++-4.6.* stlinux24-sh4-libstdc++-dev-4.6.*
 ```
-Их использование при компилировании ядра приводит к неработоспособности USB-хаба на STB830.
+Их использование при сборке ядра приводит к неработоспособности USB-хаба на STB830.
 
 ## 2. Устанавливаем тулчейн
 ```
