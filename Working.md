@@ -50,6 +50,7 @@ CONFIG_UNTAR_ROOTFS_FOR_NFS=y
 ```
 prjmake rootfs untar_rootfs
 ```
+При последующих сборках прошивки rootfs_nfs будет обновляться автоматически.
 
 ### Переменные окружения сборки
 
