@@ -6,6 +6,8 @@
 
 [stlinux24-host-filesystem-1.0-7.noarch.rpm](ftp://ftp.stlinux.com/pub/stlinux/2.4/STLinux/host/stlinux24-host-filesystem-1.0-7.noarch.rpm)
 
+Кроме того, для установки yum необходим пакет `libxml2-python`
+
 ## 1. Устанавливаем stmyum
 ```
 sudo rpm -i stlinux24-host-deltarpm-3.4-5.i386.rpm stlinux24-host-yum-3.2.24-29.i386.rpm stlinux24-host-filesystem-1.0-7.noarch.rpm
