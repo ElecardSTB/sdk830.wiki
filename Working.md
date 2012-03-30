@@ -39,6 +39,18 @@ rootfs, идентичные цели buildroot, br
     prjmake rootfs sub=<ИМЯ_ПАКЕТА>                      - сборка пакета для rootfs.
     prjmake rootfs sub=<ИМЯ_ПАКЕТА>-dirclean             - удаление распакованного и/или собранного пакета для rootfs.
 
+## 4. Загрузка по NFS
+
+1. Для работы с STB 830 по nfs необходимо установить nfs-сервер. Этот пакет называется `nfs-kernel-server` в opensuse и `nfs-utils` в RHEL и Fedora.
+2. Необходимо включить nfs в локальной конфигурации сборки в файле `/opt/elecard/DSP/sdk830/build_stb830_24/.prjconfig`:
+```
+CONFIG_UNTAR_ROOTFS_FOR_NFS=y
+```
+3. Теперь нужно первый раз собрать экспортируемую файловую систему:
+```
+prjmake rootfs untar_rootfs
+```
+
 ### Переменные окружения сборки
 
     $KDIR       - путь до исходников ядра (/opt/STM/STLinux-2.4/devkit/sources/kernel/linux-sh4)
