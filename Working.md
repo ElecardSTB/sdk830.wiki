@@ -14,11 +14,11 @@
     cd /opt/elecard/DSP/sdk830
     make firmware
 
-Также можно воспользоваться сборкой с ведением лога. Лог будет записан в /opt/elecard/DSP/sdk830/logs
+Также можно воспользоваться сборкой с ведением лога. Лог будет записан в `/opt/elecard/DSP/sdk830/logs`
 
     prjlmake firmware
 
-Прошивка с именем *.efp будет создана в директории /opt/elecard/DSP/sdk830/build_stb830_24/firmware.
+Прошивка с именем *.efp будет создана в директории `/opt/elecard/DSP/sdk830/build_stb830_24/firmware`.
 
 ## 3. Сборка отдельных компонент
 
