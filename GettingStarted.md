@@ -9,11 +9,7 @@
 
 [[Toolchain]]
 
-## 2. STLinux sources
-
-[[STLinux]]
-
-## 3. Репозитории исходных кодов Elecard
+## 2. Репозитории исходных кодов Elecard
 
 Подразумевается, что sdk будет установлен в /opt/elecard/DSP
 ```sh
@@ -35,6 +31,6 @@ ln -s ../tarballs ./
 ```sh
 git clone https://github.com/ElecardSTB/elecard-apps /opt/elecard/DSP/sdk830/src/apps
 ```
-## 4. Начало работы
+## 3. Начало работы
 
 [[Working]]
