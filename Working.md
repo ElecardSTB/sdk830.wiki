@@ -58,10 +58,18 @@ prjmake rootfs untar_rootfs
 ```
 После чего перезапустить nfs-сервер.
 5. В меню u-boot сет-топ-бокса задать переменные загрузки по сети:
+Для работы по DHCP:
 ```
 setenv server_ip 192.168.200.3
-setenv nfs_envs 'setenv nfs_path /opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs; setenv eth_num 0'
-setenv bootmode_nfs 'run setargs; run nfs_envs; run addnfs; run adddhcp; run addmac; run bootk2'
+setenv nfs_path '/opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs'
+setenv bootmode_nfs 'run setargs; run addnfs; run adddhcp; run addmac; run bootk2'
+```
+Для работы со статическим ip:
+```
+setenv my_ip 192.168.200.2
+setenv server_ip 192.168.200.3
+setenv eth_num 0
+setenv bootmode_nfs 'run setargs; run addnfs; run addip; run addmac; run bootk2'
 ```
 Опционально: установить загрузку по сети по-умолчанию:
 ```
