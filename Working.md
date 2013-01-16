@@ -1,43 +1,42 @@
 # Работа с SDK 830
 
 ## 1. Настройка окружения сборки
-
+```
     cd /opt/elecard/DSP/sdk830
-    . ./SDK_stb830_setup.sh
-
-## 2. Сборка
-
+    source ./SDK_stb830_setup.sh
+```
+## 2. Сборка прошивки
+```
     prjmake firmware
-
-либо
-
-    cd /opt/elecard/DSP/sdk830
-    make firmware
-
+```
 Также можно воспользоваться сборкой с ведением лога. Лог будет записан в `/opt/elecard/DSP/sdk830/logs`
-
+```
     prjlmake firmware
-
+```
 Прошивка с именем *.efp будет создана в директории `/opt/elecard/DSP/sdk830/build_stb830_24/firmware`.
 
 ## 3. Сборка отдельных компонент
 
-Сборка компонент осуществляется следующим правилом: `prjmake <ИМЯ_ЦЕЛИ> sub=<ИМЯ_ПОДЦЕЛИ>`
+Сборка компонент осуществляется следующим правилом: `prjmake <ИМЯ_ЦЕЛИ> sub=<ИМЯ_ПОДЦЕЛИ>`:
 
     prjmake kernel sub=menuconfig                        - конфигурация ядра.
     prjmake kernel sub=uImage                            - сборка ядра.
 
-initramfs, идентичные цели buildroot_i, br_i
+initramfs, идентичные цели buildroot_i, br_i:
 
     prjmake initramfs sub=menuconfig                     - конфигурация buildroot для initramfs.
     prjmake initramfs sub=busybox-menuconfig             - конфигурация busybox для initramfs.
 
-rootfs, идентичные цели buildroot, br
+rootfs, идентичные цели buildroot, br:
 
     prjmake rootfs sub=menuconfig                        - конфигурация buildroot для rootfs.
     prjmake rootfs sub=busybox-menuconfig                - конфигурация busybox для rootfs.
     prjmake rootfs sub=<ИМЯ_ПАКЕТА>                      - сборка пакета для rootfs.
     prjmake rootfs sub=<ИМЯ_ПАКЕТА>-dirclean             - удаление распакованного и/или собранного пакета для rootfs.
+
+Сборка всех компонент (без генерации прошивки):
+
+    prjmake
 
 ## 4. Загрузка по NFS
 
@@ -57,7 +56,7 @@ prjmake rootfs untar_rootfs
 /opt/elecard/DSP/sdk830/build_stb830_24/rootfs_nfs *(rw,no_root_squash,no_all_squash,sync,nohide,subtree_check,crossmnt)
 ```
 После чего перезапустить nfs-сервер.
-5. В меню u-boot сет-топ-бокса задать переменные загрузки по сети:
+5. В терминале загрузчика u-boot сет-топ-бокса, задать переменные загрузки по сети:
 
 Для работы по DHCP:
 ```
