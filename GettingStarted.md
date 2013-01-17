@@ -3,7 +3,7 @@
 ## Пререквизиты
 
 Для работы с sdk830 вам понадобятся следующие пакеты:
-`git wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex texinfo ncurses-devel`
+`git wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex texinfo ncurses-devel libuuid-devel zlib-devel`
 
 ## 1. Подготовка файловой системы. STLinux toolchain.
 
