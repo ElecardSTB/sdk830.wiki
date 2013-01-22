@@ -30,7 +30,7 @@ exclude=stlinux24-STAPI-kernel-sh4
 
 ### 1.2. Устанавливаем тулчейн
 ```
-sudo /opt/STM/STLinux-2.4/host/bin/stmyum install stlinux24-sh4-glibc-dev stlinux24-cross-sh4-gcc stlinux24-cross-sh4-g++ stlinux24-sh4-libgcc stlinux24-sh4-libstdc++-dev stlinux24-host-u-boot-tools
+sudo /opt/STM/STLinux-2.4/host/bin/stmyum install stlinux24-sh4-glibc-dev stlinux24-cross-sh4-gcc stlinux24-cross-sh4-g++ stlinux24-sh4-libgcc stlinux24-sh4-libstdc++ stlinux24-sh4-libstdc++-dev stlinux24-host-u-boot-tools
 ```
 (опционально) Устанавливаем пакеты для отладки:
 ```
