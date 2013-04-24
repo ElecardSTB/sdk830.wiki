@@ -15,7 +15,7 @@ prjmake initramfs
  2. Скукоживающаяся заставка перед появлением значков главного меню 
 
 
- Это [source:elecard-apps/StbMainApp/images/splash.jpg splash.jpg из StbMainApp]. Картинка может иметь любой формат, поддерживаемый сеттопом (JPG, PNG). Имя файла задается дефайном `INTERFACE_SPLASH_IMAGE`, который может быть переопределен в окружении разработки, например:
+ Это [splash.jpg из StbMainApp](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/images/splash.jpg). Картинка может иметь любой формат, поддерживаемый сеттопом (JPG, PNG). Имя файла задается дефайном `INTERFACE_SPLASH_IMAGE`, который может быть переопределен в окружении разработки, например:
 ```
 export INTERFACE_SPLASH_IMAGE="mysplash.png"
 make -C $PRJROOT/src/apps/StbMainApp clean all install
@@ -23,11 +23,11 @@ make -C $PRJROOT/src/apps/StbMainApp clean all install
  Файл заставки следует разместить в `$PRJROOT/src/apps/StbMainApp/images/`, тогда он будет установлен вместе с остальными автоматически. 
 
 
- Сплэш растягивается на весь экран без сохранения пропорций (interface_showSplash() в [source:elecard-apps/StbMainApp/src/interface.c interface.c])
+ Сплэш растягивается на весь экран без сохранения пропорций (interface_showSplash() в [interface.c](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.c))
  3. Скучная черная обоина. 
 
 
- На ее месте должна была быть красочная [source:elecard-apps/StbMainApp/images/wallpaper.jpg wallpaper.jpg], но на STi7105 настолько медленно рисуются картинки, что пришлось отказаться от этой затеи. Если вы считаете, что пользователи никуда не торопятся, то смело открывайте [source:elecard-apps/StbMainApp/src/interface.c interface.c] и правьте `interface_displayBackground()`. Файл заставки можно поменять на любой другой, с той разницей, что дефайн `INTERFACE_WALLPAPER_IMAGE` должен определять полный путь до картинки на сеттопе:
+ На ее месте должна была быть красочная [wallpaper.jpg](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/images/wallpaper.jpg), но на STi7105 настолько медленно рисуются картинки, что пришлось отказаться от этой затеи. Если вы считаете, что пользователи никуда не торопятся, то смело открывайте [interface.c](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.c) и правьте `interface_displayBackground()`. Файл заставки можно поменять на любой другой, с той разницей, что дефайн `INTERFACE_WALLPAPER_IMAGE` должен определять полный путь до картинки на сеттопе:
 ```
 cp mywallpaper.jpg $ROOTFS/usr/share/images/
 export INTERFACE_WALLPAPER_IMAGE=/usr/share/images/mywallpaper.jpg
@@ -38,7 +38,7 @@ make -C $PRJROOT/src/apps/StbMainApp clean all install
 ## Как изменить размер значков в главном/любом меню?
 
 Размер значков забит константой в исходниках. Поэтому любые значки будут скалироваться к указанному размеру.
-Эти (и другие, отвечающие за работу интерфейса) константы расположены в [source:elecard-apps/StbMainApp/src/interface.h StbMainApp/src/interface.h] и доступны для изменения из SDK 830. 
+Эти (и другие, отвечающие за работу интерфейса) константы расположены в [StbMainApp/src/interface.h](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.h) и доступны для изменения из SDK 830. 
 
 
 За размер значков главного меню отвечает константа `INTERFACE_BIG_THUMBNAIL_SIZE`, за остальные значки `INTERFACE_THUMBNAIL_SIZE`.
@@ -62,7 +62,6 @@ hwconfigManager s 0 UPFOUND 1
 hwconfigManager s 0 UPADDR 0x040404EA
 hwconfigManager s 0 UPPORT 4323
 ```
-[wiki:Updater/Manual#%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F. Подробнее о переменных, использующихся в Updater]
 
 ## Как собрать прошивку, в которой по умолчанию будут прописаны URL плейлиста IPTV и URL электронного ТВ-гида EPG?
 
@@ -108,7 +107,7 @@ cat: can't open '/var/etc/proxy': No such file or directory
 
 Настройки обновления прошивки хранятся в hwconfig, для управления которой используется приложение `hwconfigManager` на сеттопе.
 Запустив `hwconfigManager` без параметров можно посмотреть краткую инструкцию по использованию.
-Описание используемым программой обновления настроек можно найти в [wiki:Updater/Manual#%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F. руководстве].
+
 Пример чтения настроек:
 ```
 # прочитать порт UDP-обновления
@@ -130,7 +129,7 @@ VALUE: http://smithy.elecard.net.ru/stb830_st/firmware/STB830_last.efp
 Кнопка Выкл добавляется или удаляется, чтобы поддерживать равным количество элементов в строчках, иначе расположение значков становится неровным, а навигация - неочевидной.
 
 
-Чтобы кнопка Выкл появлялась всегда, стоит изменить функцию `void menu_buildMainMenu()` в [source:elecard-apps/StbMainApp/src/menu_app.c StbMainApp/src/menu_app.c]. Вот эти строчки:
+Чтобы кнопка Выкл появлялась всегда, стоит изменить функцию `void menu_buildMainMenu()` в [StbMainApp/src/menu_app.c](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/menu_app.c). Вот эти строчки:
 ```
 	switch( interface_getMenuEntryCount( _M &interfaceMainMenu ))
 	{
@@ -171,9 +170,8 @@ NTPD_EOF
 
 ## Как в скрипте прописать нужный часовой пояс?
 
-```
 Пример:
-
+```
 tz=Omsk
 rm -f /var/etc/localtime
 ln -s /usr/share/zoneinfo/Russia/$tz /var/etc/localtime
