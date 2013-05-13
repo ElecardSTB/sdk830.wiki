@@ -1,1 +1,43 @@
-Внешний вид меню
+## Как заменить обои на новые, нескушные?
+
+Существует несколько типов скучных обоев, подчеркивающих нашу индивидуальность.
+
+ 1. Красочный логотип Элекарда (video coding guru ©) 
+
+
+ Этот логотип является частью приложения fb_logo. На данный момент используется формат bmp 32bpp, но с помощью напильника и кросс-компилятора легко превращается в любой нужный.
+ Для того, чтобы новое лого попало в прошивку, нужно вручную запустить 
+```
+prjmake initramfs
+```
+ На данный момент лого загрузки рисуется четко посредине экрана.
+ 2. Скукоживающаяся заставка перед появлением значков главного меню 
+
+
+ Это [splash.jpg из StbMainApp](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/images/splash.jpg). Картинка может иметь любой формат, поддерживаемый сеттопом (JPG, PNG). Имя файла задается дефайном `INTERFACE_SPLASH_IMAGE`, который может быть переопределен в окружении разработки, например:
+```
+export INTERFACE_SPLASH_IMAGE="mysplash.png"
+make -C $PRJROOT/src/apps/StbMainApp clean all install
+```
+ Файл заставки следует разместить в `$PRJROOT/src/apps/StbMainApp/images/`, тогда он будет установлен вместе с остальными автоматически. 
+
+
+ Сплэш растягивается на весь экран без сохранения пропорций (interface_showSplash() в [interface.c](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.c))
+ 3. Скучная черная обоина. 
+
+
+ На ее месте должна была быть красочная [wallpaper.jpg](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/images/wallpaper.jpg), но на STi7105 настолько медленно рисуются картинки, что пришлось отказаться от этой затеи. Если вы считаете, что пользователи никуда не торопятся, то смело открывайте [interface.c](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.c) и правьте `interface_displayBackground()`. Файл заставки можно поменять на любой другой, с той разницей, что дефайн `INTERFACE_WALLPAPER_IMAGE` должен определять полный путь до картинки на сеттопе:
+```
+cp mywallpaper.jpg $ROOTFS/usr/share/images/
+export INTERFACE_WALLPAPER_IMAGE=/usr/share/images/mywallpaper.jpg
+make -C $PRJROOT/src/apps/StbMainApp clean all install
+```
+ Обои рисуются в оригинальном размере в центре экрана.
+
+## Как изменить размер значков в главном/любом меню?
+
+Размер значков забит константой в исходниках. Поэтому любые значки будут скалироваться к указанному размеру.
+Эти (и другие, отвечающие за работу интерфейса) константы расположены в [StbMainApp/src/interface.h](https://github.com/ElecardSTB/elecard-apps/blob/master/StbMainApp/src/interface.h) и доступны для изменения из SDK 830. 
+
+
+За размер значков главного меню отвечает константа `INTERFACE_BIG_THUMBNAIL_SIZE`, за остальные значки `INTERFACE_THUMBNAIL_SIZE`.
