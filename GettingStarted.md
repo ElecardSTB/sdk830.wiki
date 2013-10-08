@@ -9,7 +9,7 @@ libuuid-devel zlib-devel lzo-devel libproc-processtable-perl
 ```
 
 Для ubuntu:
-```
+```sh
 sudo apt-get install wget gcc g++ make libtool gettext dos2unix patch bison flex texinfo ncurses-dev \
 uuid-dev liblzo2-dev libproc-processtable-perl
 ```
