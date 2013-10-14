@@ -22,6 +22,8 @@ ncurses-dev uuid-dev liblzo2-dev libproc-processtable-perl
 
 Подразумевается, что sdk будет установлен в /opt/elecard/DSP
 ```sh
+sudo mkdir -p /opt/elecard
+user=`whoami` && group=`id -g` && sudo chown -R $user:$group /opt/elecard
 mkdir -p /opt/elecard/DSP
 cd /opt/elecard/DSP/
 ```
