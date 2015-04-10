@@ -2,16 +2,18 @@
 
 ## Пререквизиты
 
-Для работы с sdk830 вам понадобятся следующие пакеты:
-```
-git subversion wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex texinfo \
-ncurses-devel libuuid-devel zlib-devel lzo-devel libproc-processtable-perl
-```
+Для работы с sdk830 вам понадобятся установить необходимые пакеты на HOST систему.
+* Для rpm-based дистрибутивов (CentoOS, Fedora):
 
-Для ubuntu:
-```sh
-sudo apt-get install git subversion wget gcc g++ make libtool gettext dos2unix patch bison flex texinfo \
-ncurses-dev uuid-dev liblzo2-dev libproc-processtable-perl
+ ```
+yum install git subversion wget gcc gcc-c++ make libtool gettext dos2unix patch bison flex \
+texinfo ncurses-devel libuuid-devel zlib-devel lzo-devel libproc-processtable-perl
+```
+* Для deb-based дистрибутивов (Debian,Ubuntu):
+
+ ```sh
+sudo apt-get install git subversion wget gcc g++ make libtool gettext dos2unix patch bison flex \
+texinfo ncurses-dev uuid-dev liblzo2-dev libproc-processtable-perl rpm
 ```
 
 ## 1. Подготовка файловой системы. STLinux toolchain.
