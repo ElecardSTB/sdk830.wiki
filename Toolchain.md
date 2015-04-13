@@ -7,11 +7,11 @@
 
 ## 1. Из архива.
 
-Необходим архив: ftp://ftp.elecard.com/pub/stb830/toolchain/STLinux-2.4_120327.tgz 
 ```
 sudo mkdir -p /opt/STM
 user=`whoami` && group=`id -g` && sudo chown -R $user:$group /opt/STM
 cd /opt/STM
+wget ftp://ftp.elecard.com/pub/stb830/toolchain/STLinux-2.4_120327.tgz
 tar -xzf STLinux-2.4_120327.tgz
 ```
 
