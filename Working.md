@@ -2,16 +2,16 @@
 
 ## 1. Настройка окружения SDK
 ```
-    cd /opt/elecard/DSP/sdk830
-    source ./SDK_stb830_setup.sh
+cd /opt/elecard/DSP/sdk830
+source ./SDK_stb830_setup.sh
 ```
 ## 2. Сборка прошивки
 ```
-    prjmake firmware
+prjmake firmware
 ```
 Также можно воспользоваться сборкой с ведением лога. Лог будет записан в `/opt/elecard/DSP/sdk830/logs`
 ```
-    prjlmake firmware
+prjlmake firmware
 ```
 Прошивка с именем *.efp будет создана в директории `/opt/elecard/DSP/sdk830/build_stb830_24/firmware`.
 
